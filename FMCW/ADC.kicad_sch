@@ -1,0 +1,14 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "7a69ce12-a078-490e-97cc-8a023e2794d5")
+	(paper "A4")
+	(title_block
+		(title "FMCW Main")
+		(date "2026-12-23")
+		(company "Walla Walla University")
+		(comment 1 "Nathan Neidigh, Seth Connell")
+	)
+	(lib_symbols)
+)
