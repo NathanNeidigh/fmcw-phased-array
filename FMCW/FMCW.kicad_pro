@@ -665,7 +665,7 @@
         "uuid": "d08753a5-0c62-4b31-8630-5e79b40f0647"
       }
     ],
-    "used_designators": "#PWR1-9,A1,C1-5,J1,L1-3,R1-2,U1-4",
+    "used_designators": "#PWR1-44,A1,C1-16,J1,L1-8,R1-6,U1-12",
     "variants": []
   },
   "sheets": [
@@ -675,15 +675,35 @@
     ],
     [
       "650cb059-ef33-453d-9fbe-383dab59a8d9",
-      "Microcontroler and Pi"
+      "Microcontroller and Pi"
     ],
     [
       "b5b54677-2542-479f-9c95-e78a6136906e",
       "ADC"
     ],
     [
+      "6990c747-7105-4a46-935c-bd944c4437d9",
+      "TX"
+    ],
+    [
       "eca1c15f-92fb-438c-b9dc-9296ce89111c",
-      "RF"
+      "RX1"
+    ],
+    [
+      "0fff9ac4-cd25-4551-8b9a-b151122b61c0",
+      "RX2"
+    ],
+    [
+      "4de1ce4d-45af-43fb-ba9c-9ad6d4541156",
+      "RX3"
+    ],
+    [
+      "2b6c850f-dc40-4a38-8caf-0be08cfdaf47",
+      "RX4"
+    ],
+    [
+      "67d47dc9-b23a-4f25-92bc-7c9d46598a23",
+      "Clocks"
     ]
   ],
   "text_variables": {},

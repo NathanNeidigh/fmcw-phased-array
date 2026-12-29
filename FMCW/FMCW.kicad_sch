@@ -12,7 +12,235 @@
 	)
 	(lib_symbols)
 	(sheet
-		(at 102.87 57.15)
+		(at 50.8 50.8)
+		(size 20.32 7.62)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "0fff9ac4-cd25-4551-8b9a-b151122b61c0")
+		(property "Sheetname" "RX2"
+			(at 50.8 50.0884 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "rx.kicad_sch"
+			(at 50.8 59.0046 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "IF" input
+			(at 71.12 54.61 0)
+			(uuid "1b101202-3485-4aca-bccd-f5198b98764b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "LO" input
+			(at 50.8 55.88 180)
+			(uuid "fb9bc0e7-d549-40a6-95af-cd0fd8982ff8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "RX_ANT" input
+			(at 50.8 53.34 180)
+			(uuid "6e772765-345b-4550-ad72-edcf75c71ccc")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "FMCW"
+				(path "/d08753a5-0c62-4b31-8630-5e79b40f0647"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 50.8 76.2)
+		(size 20.32 7.62)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "2b6c850f-dc40-4a38-8caf-0be08cfdaf47")
+		(property "Sheetname" "RX4"
+			(at 50.8 75.4884 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "rx.kicad_sch"
+			(at 50.8 84.4046 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "IF" input
+			(at 71.12 80.01 0)
+			(uuid "687a79c0-2a1b-4d6b-b7d8-9c87dbd7d236")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "LO" input
+			(at 50.8 81.28 180)
+			(uuid "85c7b2f7-ffaf-406b-9869-905ff0a650e4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "RX_ANT" input
+			(at 50.8 78.74 180)
+			(uuid "35982620-75a2-4450-a61a-1cb7480f2b3c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "FMCW"
+				(path "/d08753a5-0c62-4b31-8630-5e79b40f0647"
+					(page "8")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 50.8 63.5)
+		(size 20.32 7.62)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "4de1ce4d-45af-43fb-ba9c-9ad6d4541156")
+		(property "Sheetname" "RX3"
+			(at 50.8 62.7884 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "rx.kicad_sch"
+			(at 50.8 71.7046 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "IF" input
+			(at 71.12 67.31 0)
+			(uuid "87af3498-81b3-447b-97cc-1c7fad6c0aec")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "LO" input
+			(at 50.8 68.58 180)
+			(uuid "1dbdbd7d-fae5-4c77-98de-c1df763e436f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "RX_ANT" input
+			(at 50.8 66.04 180)
+			(uuid "efab03fa-4184-4b83-b029-d5d2c3337290")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "FMCW"
+				(path "/d08753a5-0c62-4b31-8630-5e79b40f0647"
+					(page "7")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 106.68 104.14)
 		(size 27.94 26.67)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -27,8 +255,8 @@
 			(color 0 0 0 0)
 		)
 		(uuid "650cb059-ef33-453d-9fbe-383dab59a8d9")
-		(property "Sheetname" "Microcontroler and Pi"
-			(at 102.87 56.4384 0)
+		(property "Sheetname" "Microcontroller and Pi"
+			(at 106.68 103.4284 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -39,7 +267,7 @@
 			)
 		)
 		(property "Sheetfile" "untitled.kicad_sch"
-			(at 102.87 84.4046 0)
+			(at 106.68 131.3946 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -58,7 +286,99 @@
 		)
 	)
 	(sheet
-		(at 40.64 60.96)
+		(at 180.34 63.5)
+		(size 25.4 17.78)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "67d47dc9-b23a-4f25-92bc-7c9d46598a23")
+		(property "Sheetname" "Clocks"
+			(at 180.34 62.7884 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "clocks.kicad_sch"
+			(at 180.34 81.8646 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "FMCW"
+				(path "/d08753a5-0c62-4b31-8630-5e79b40f0647"
+					(page "9")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 50.8 110.49)
+		(size 35.56 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "6990c747-7105-4a46-935c-bd944c4437d9")
+		(property "Sheetname" "TX"
+			(at 50.8 109.7784 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "tx.kicad_sch"
+			(at 50.8 136.4746 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "FMCW"
+				(path "/d08753a5-0c62-4b31-8630-5e79b40f0647"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 104.14 50.8)
 		(size 26.67 25.4)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -74,7 +394,7 @@
 		)
 		(uuid "b5b54677-2542-479f-9c95-e78a6136906e")
 		(property "Sheetname" "ADC"
-			(at 40.64 60.2484 0)
+			(at 104.14 50.0884 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -85,7 +405,7 @@
 			)
 		)
 		(property "Sheetfile" "ADC.kicad_sch"
-			(at 40.64 86.9446 0)
+			(at 104.14 76.7846 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -104,8 +424,8 @@
 		)
 	)
 	(sheet
-		(at 165.1 55.88)
-		(size 40.64 29.21)
+		(at 50.8 38.1)
+		(size 20.32 7.62)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -119,8 +439,8 @@
 			(color 0 0 0 0)
 		)
 		(uuid "eca1c15f-92fb-438c-b9dc-9296ce89111c")
-		(property "Sheetname" "RF"
-			(at 165.1 55.1684 0)
+		(property "Sheetname" "RX1"
+			(at 50.8 37.3884 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -130,8 +450,8 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "rf.kicad_sch"
-			(at 165.1 85.6746 0)
+		(property "Sheetfile" "rx.kicad_sch"
+			(at 50.8 46.3046 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -141,10 +461,40 @@
 				(justify left top)
 			)
 		)
+		(pin "IF" input
+			(at 71.12 41.91 0)
+			(uuid "a109c63d-3078-4676-b3cc-0ffe98a14885")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "LO" input
+			(at 50.8 43.18 180)
+			(uuid "05c52b80-50d8-42c0-bba8-1856933b9842")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "RX_ANT" input
+			(at 50.8 40.64 180)
+			(uuid "d590db7a-d3be-450e-b0fc-2402b2c95b54")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(instances
 			(project "FMCW"
 				(path "/d08753a5-0c62-4b31-8630-5e79b40f0647"
-					(page "4")
+					(page "5")
 				)
 			)
 		)
