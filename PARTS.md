@@ -1,10 +1,36 @@
 # Getting JLCPCB parts into KiCad
 
-Every symbol, footprint and 3D model this design uses is stored in this repo or
-ships with KiCad. This guide covers adding parts, how it works, and what each
-file is for. It applies to Basic and Extended parts alike.
+Parts in this design come from three places:
 
-## Add a part
+| Source | Library names in KiCad | Where the files are |
+|---|---|---|
+| KiCad's own libraries | `Device`, `power` and so on | Come with KiCad |
+| JLCPCB KiCad Library | Start with `PCM_JLCPCB` | Installed on each computer, **not loaded from this repo** |
+| `add-part` | `EasyEDA` | In this repo |
+
+This guide covers adding parts, setting up a computer, how it works, and what
+each file is for.
+
+## Which one to use
+
+- **Common parts**, such as resistors, capacitors and other Basic or Preferred
+  parts: use the JLCPCB KiCad Library. It has about 1,500 symbols.
+- **Anything it doesn't have**, including most Extended parts: use `add-part`.
+
+Everyone who works on this design needs the JLCPCB KiCad Library installed. See
+[Setting up a new computer](#setting-up-a-new-computer).
+
+## Place a part from the JLCPCB KiCad Library
+
+1. In the schematic editor, press **A** and search by C number, such as `C97521`,
+   or open one of the `PCM_JLCPCB` libraries.
+2. Place the symbol. Its footprint and C number are already filled in.
+
+Searching by manufacturer part number doesn't work at first. To turn it on,
+right-click a column header in that window, choose **Select Columns**, and add
+`Part`.
+
+## Add a part with add-part
 
 1. Find the part's **C number** on [jlcpcb.com/parts](https://jlcpcb.com/parts)
    or in KiCad's JLCPCB Tools plugin.
@@ -29,9 +55,9 @@ file is for. It applies to Basic and Extended parts alike.
    drawings are not guaranteed to be right.
 6. Commit the changed `FMCW/EasyEDA...` files together with your schematic.
 
-**The one rule:** place parts only from `EasyEDA` or from the libraries that come
-with KiCad. A part from any other library lives only on your computer, so it will
-be missing for everyone else.
+**The one rule:** place parts only from KiCad's own libraries, the JLCPCB KiCad
+Library, or `EasyEDA`. A part from any other library lives only on your computer,
+so it will be missing for everyone else.
 
 ## Commands
 
@@ -39,24 +65,52 @@ be missing for everyone else.
 |---|---|
 | `./add-part C97521` | Adds a part. If it is already in the library, checks its files and downloads nothing. |
 | `./add-part --update C97521` | Downloads the part again and **replaces** its files, including any edits you made to them. |
-| `./add-part --check` | Checks that every EasyEDA and JLCPCB part in the schematics has its files in the repo. Downloads nothing. |
+| `./add-part --check` | Lists EasyEDA and `PCM_...` parts in the schematics whose files are not in the repo. Downloads nothing. |
 | `./add-part --help` | Shows a short summary. |
 
-Run `./add-part --check` before you push. It should end with
-`every part file is in the repo`. It reads the saved schematics, so save in KiCad
-first. It looks at sheets that `FMCW.kicad_sch` includes, not at the board file.
-It only knows about libraries named `EasyEDA` or `PCM_...`; it assumes any other
-library comes with KiCad.
+Run `./add-part --check` before you push. It reads the saved schematics, so save
+in KiCad first. It looks at sheets that `FMCW.kicad_sch` includes, not at the
+board file. How to read the result:
+
+| Line | What to do |
+|---|---|
+| Names an `EasyEDA` part | Fix it. See [When something is missing](#when-something-is-missing). |
+| Says a `PCM_JLCPCB` part `is not in the repo` | Nothing. The part comes from the installed JLCPCB KiCad Library. |
+| `every part file is in the repo` | Nothing. No problems were found. |
+
+The check was written when JLCPCB parts were stored in the repo, so it still
+counts each new one as a problem. It does not look at whether the JLCPCB KiCad
+Library is installed. It assumes any library not named `EasyEDA` or `PCM_...`
+comes with KiCad.
 
 ## Setting up a new computer
 
 1. Install KiCad 10.
-2. Clone the repo and open `FMCW/FMCW.kicad_pro`.
+2. Install the JLCPCB KiCad Library:
+   1. In KiCad's main window, open **Plugin and Content Manager**.
+   2. Click **Manage...** and add this repository:
 
-That is all you need to view and edit the design. The libraries load by
-themselves, with nothing to add in KiCad's library settings.
+      ```
+      https://raw.githubusercontent.com/CDFER/cd_fer-kicad-repository/main/repository.json
+      ```
 
-To add parts you also need Python 3.9 or newer and an internet connection:
+   3. Select CD_FER's repository in the dropdown and find **JLCPCB KiCad Library**.
+      This design was made with version **2025.07.18**, so choose that version if
+      it is offered.
+   4. Click **Install**, then **Apply Pending Changes**, and restart KiCad.
+3. Clone the repo and open `FMCW/FMCW.kicad_pro`.
+4. In the schematic editor, press **A** and check that libraries starting with
+   `PCM_JLCPCB` are listed.
+
+The `EasyEDA` library loads by itself with the project. Without the JLCPCB KiCad
+Library you can still open and view the schematics, but KiCad warns about missing
+libraries and can't bring those parts' footprints onto the board.
+
+**Before updating the JLCPCB KiCad Library:** newer versions can move or remove
+symbols. The W25Q128 flash symbol (`16MByte, SPI`) has been moved to an archive
+folder in the library's current source. Parts already in the schematic stay there.
+
+To use `add-part` you also need Python 3.9 or newer and an internet connection:
 
 - **Mac:** run `python3 --version`. If it is missing, macOS offers to install it.
 - **Windows:** install Python from [python.org](https://www.python.org/downloads/)
@@ -64,7 +118,7 @@ To add parts you also need Python 3.9 or newer and an internet connection:
   been tested on Windows; it was built and tested on a Mac.
 
 The first `add-part` run installs its download tool inside the repo folder, which
-takes a little longer. You don't need to install anything into KiCad.
+takes a little longer.
 
 ## How add-part works
 
@@ -112,20 +166,18 @@ In `FMCW/`:
 
 | File | Purpose |
 |---|---|
-| `sym-lib-table`, `fp-lib-table` | Tell KiCad which symbol and footprint libraries belong to this project. `${KIPRJMOD}` in them means "the folder the project is in". |
+| `sym-lib-table`, `fp-lib-table` | Tell KiCad which symbol and footprint libraries belong to this project. Only `EasyEDA` is listed. `${KIPRJMOD}` in them means "the folder the project is in". |
 | `EasyEDA.kicad_sym` | Symbols of every part added with `add-part`. |
 | `EasyEDA.pretty/` | Their footprints, one file each. |
 | `EasyEDA.3dshapes/` | Their 3D models. Each has a `.wrl` and a `.step` version. |
-| `PCM_JLCPCB-*.kicad_sym` | Symbols copied from the JLCPCB KiCad Library. See below. |
-| `PCM_JLCPCB.pretty/`, `PCM_JLCPCB.3dshapes/` | Their footprints and 3D models. |
+| `PCM_JLCPCB-*.kicad_sym` | Unused copies from the JLCPCB KiCad Library. See below. |
+| `PCM_JLCPCB.pretty/`, `PCM_JLCPCB.3dshapes/` | Unused copies of footprints and 3D models. |
 | `PCM_JLCPCB-LICENSE.txt` | The license that library requires us to keep with the copies. |
 
 ### The PCM_JLCPCB files
 
-Before `add-part`, some parts were placed from the
-[JLCPCB KiCad Library](https://github.com/CDFER/JLCPCB-Kicad-Library), an add-on
-installed on one Mac. The parts this design used from version 2025.07.18 were
-copied into the repo:
+These are copies of nine parts from version 2025.07.18 of the
+[JLCPCB KiCad Library](https://github.com/CDFER/JLCPCB-Kicad-Library):
 
 | Library | Parts |
 |---|---|
@@ -134,11 +186,13 @@ copied into the repo:
 | Resistors | 150Ω, 27kΩ (0402) |
 | Memory | 16MByte, SPI (W25Q128 flash) |
 
-They keep their original library names, so the schematics did not have to change.
-Inside this project KiCad uses these copies in place of the add-on's libraries of
-the same name, so those four libraries show only the parts above. This is
-expected. The add-on's other libraries still appear on a computer that has it
-installed, so follow the one rule and use `add-part` for new parts.
+**KiCad no longer uses them.** They were listed in the project's library tables
+under the same names as the installed libraries, which hid the rest of the
+installed parts. Those entries were removed, so KiCad now uses the installed
+library. Don't add them back under the same names.
+
+Only `./add-part --check` still reads these files, which is why it doesn't report
+these nine parts.
 
 ### Parts added when this was set up
 
@@ -166,10 +220,10 @@ manufacturer, put it in `FMCW/EasyEDA.3dshapes/`, open the footprint in KiCad's
 Footprint Editor, and add it under Footprint Properties > 3D Models as
 `${KIPRJMOD}/EasyEDA.3dshapes/<file name>.step`.
 
-**`footprint ... is not in the repo` or `3D model file is missing`:** Run
-`./add-part --update` with the C number. If this came from `--check` and names a
-`PCM_` library, the part was placed from the add-on. Add it with `add-part`, then
-replace it in the schematic with the version from `EasyEDA`.
+**`footprint ... is not in the repo` or `3D model file is missing`:** For
+an `EasyEDA` part, run `./add-part --update` with the C number. If it names a
+`PCM_JLCPCB` library, ignore it: the part comes from the installed JLCPCB KiCad
+Library.
 
 **`symbols carry this C number`:** easyeda2kicad 1.0.1 has a known bug that can
 save a symbol twice when its name contains a space. Open the EasyEDA library in
@@ -178,5 +232,8 @@ KiCad's Symbol Editor and delete the extra copies.
 **The download tool won't install or start:** Delete the `.tools` folder and run
 `add-part` again.
 
-**KiCad says it can't find a library:** Open `FMCW/FMCW.kicad_pro` rather than a
-sheet on its own, and check that `FMCW/sym-lib-table` and `FMCW/fp-lib-table` exist.
+**KiCad says it can't find a library:** If the name starts with `PCM_JLCPCB`,
+install the JLCPCB KiCad Library as described in
+[Setting up a new computer](#setting-up-a-new-computer). If it is `EasyEDA`, open
+`FMCW/FMCW.kicad_pro` rather than a sheet on its own, and check that
+`FMCW/sym-lib-table` and `FMCW/fp-lib-table` exist.
