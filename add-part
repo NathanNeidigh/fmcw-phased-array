@@ -1,0 +1,183 @@
+#!/usr/bin/env python3
+"""Add JLCPCB/LCSC parts to this project's KiCad library by C number.
+
+    ./add-part C97521             add one part
+    ./add-part C97521 C1525       add several
+    ./add-part --update C97521    download a part again, replacing its files
+    ./add-part --check            check that the design only uses files in the repo
+
+On Windows, use "py add-part" in place of "./add-part".
+See PARTS.md for the full guide.
+"""
+
+import argparse
+import os
+import re
+import subprocess
+import sys
+import venv
+from pathlib import Path
+
+TOOL_VERSION = "1.0.1"
+REPO = Path(__file__).resolve().parent
+PROJECT = REPO / "FMCW"
+LIBRARY = PROJECT / "EasyEDA"  # EasyEDA.kicad_sym, EasyEDA.pretty, EasyEDA.3dshapes
+TOOL_DIR = REPO / ".tools" / f"easyeda2kicad-{TOOL_VERSION}"  # ignored by git
+
+# Libraries of our own. Anything else must be a library that ships with KiCad.
+OUTSIDE_PREFIX = "PCM_"
+
+
+def blocks(text, keyword):
+    """Yield (name, text) for every `(keyword "name" ...)` in a KiCad file."""
+    for start in re.finditer(r'\(%s\s+"((?:[^"\\]|\\.)*)"' % keyword, text):
+        depth = 0
+        for token in re.finditer(r'"(?:[^"\\]|\\.)*"|[()]', text[start.start():]):
+            if token.group() == "(":
+                depth += 1
+            elif token.group() == ")":
+                depth -= 1
+                if depth == 0:
+                    yield start.group(1), text[start.start():start.start() + token.end()]
+                    break
+
+
+def field(block, name):
+    found = re.search(r'\(property\s+"%s"\s+"((?:[^"\\]|\\.)*)"' % re.escape(name), block)
+    return found.group(1) if found else ""
+
+
+def library_symbols(path):
+    """Symbols in a library file, leaving out the drawing units nested in them."""
+    if not path.exists():
+        return []
+    found = blocks(path.read_text(encoding="utf-8"), "symbol")
+    return [(name, block) for name, block in found if "(property" in block]
+
+
+def symbols_for(number):
+    pattern = re.compile(r'"LCSC(?: Part)?"\s+"%s"' % number)
+    symbols = library_symbols(LIBRARY.with_suffix(".kicad_sym"))
+    return [(name, block) for name, block in symbols if pattern.search(block)]
+
+
+def footprint_problems(reference):
+    """Problems with a "Library:Footprint" that should be stored in the project."""
+    library, _, name = reference.partition(":")
+    path = PROJECT / f"{library}.pretty" / f"{name}.kicad_mod"
+    if not path.is_file():
+        return [f"footprint {reference} is not in the repo"]
+    models = re.findall(r'\(model\s+"?([^"\s]+)', path.read_text(encoding="utf-8"))
+    if not models:
+        return [f"footprint {reference} has no 3D model"]
+    problems = []
+    for model in models:
+        if not model.startswith("${KIPRJMOD}/"):
+            problems.append(f"3D model path points outside the repo: {model}")
+        elif not (PROJECT / model[len("${KIPRJMOD}/"):]).is_file():
+            problems.append(f"3D model file is missing: {model}")
+    return problems
+
+
+def part_problems(number):
+    symbols = symbols_for(number)
+    if not symbols:
+        return ["no symbol was saved"]
+    if len(symbols) > 1:
+        return [f"{len(symbols)} symbols carry this C number; delete the extras in KiCad"]
+    footprint = field(symbols[0][1], "Footprint")
+    return footprint_problems(footprint) if footprint else ["the symbol has no footprint"]
+
+
+def tool_python():
+    """Path to a Python that has easyeda2kicad, installing it on first use."""
+    windows = os.name == "nt"
+    python = TOOL_DIR / ("Scripts/python.exe" if windows else "bin/python")
+    ready = TOOL_DIR / "installed"
+    if not ready.exists():
+        print(f"First run: installing easyeda2kicad {TOOL_VERSION} in {TOOL_DIR}", flush=True)
+        venv.create(TOOL_DIR, with_pip=True, clear=True)
+        subprocess.run(
+            [str(python), "-m", "pip", "install", "--quiet",
+             "--disable-pip-version-check", f"easyeda2kicad=={TOOL_VERSION}"],
+            check=True,
+        )
+        ready.touch()
+    return python
+
+
+def add(number, update):
+    """Download one part. Returns True when all of its files are in the repo."""
+    if symbols_for(number) and not update:
+        print(f"{number}: already in the library")
+    else:
+        command = [str(tool_python()), "-m", "easyeda2kicad", "--full",
+                   "--lcsc_id", number, "--output", str(LIBRARY), "--project-relative"]
+        if update:
+            command.append("--overwrite")
+        # --project-relative works out 3D model paths from the current folder.
+        subprocess.run(command, cwd=PROJECT)
+
+    problems = part_problems(number)
+    if problems:
+        print(f"{number}: INCOMPLETE")
+        for problem in problems:
+            print(f"  - {problem}")
+        print('  See "When something is missing" in PARTS.md.')
+        return False
+    print(f"{number}: OK, {symbols_for(number)[0][0]} has its symbol, footprint and 3D model")
+    return True
+
+
+def check():
+    """Check every symbol and footprint used on the project's schematic sheets."""
+    problems, pending, seen = set(), ["FMCW.kicad_sch"], set()
+    while pending:
+        sheet = pending.pop()
+        if sheet in seen:
+            continue
+        seen.add(sheet)
+        path = PROJECT / sheet
+        if not path.is_file():
+            problems.add(f"schematic sheet {sheet} is missing")
+            continue
+        text = path.read_text(encoding="utf-8")
+        pending += re.findall(r'\(property\s+"Sheetfile"\s+"([^"]+)"', text)
+        for reference in set(re.findall(r'\(lib_id\s+"([^"]+)"', text)):
+            library, _, name = reference.partition(":")
+            if library == "EasyEDA" or library.startswith(OUTSIDE_PREFIX):
+                names = [n for n, _ in library_symbols(PROJECT / f"{library}.kicad_sym")]
+                if name not in names:
+                    problems.add(f"{sheet}: symbol {reference} is not in the repo")
+        for reference in set(re.findall(r'\(property\s+"Footprint"\s+"([^"]+)"', text)):
+            if reference.startswith(("EasyEDA:", OUTSIDE_PREFIX)):
+                problems.update(f"{sheet}: {p}" for p in footprint_problems(reference))
+    for problem in sorted(problems):
+        print(f"- {problem}")
+    print(f"Checked {len(seen)} sheets: " +
+          (f"{len(problems)} problem(s)" if problems else "every part file is in the repo"))
+    return not problems
+
+
+def main():
+    parser = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("numbers", nargs="*", metavar="C_NUMBER")
+    parser.add_argument("--update", action="store_true", help="download again and replace")
+    parser.add_argument("--check", action="store_true", help="check the design's part files")
+    args = parser.parse_args()
+
+    if args.check:
+        return 0 if check() else 1
+    if not args.numbers:
+        parser.error("give at least one C number, such as C97521")
+    numbers = [n.strip().upper() for n in args.numbers]
+    for number in numbers:
+        if not re.fullmatch(r"C[0-9]+", number):
+            parser.error(f"{number} is not a C number")
+    results = [add(number, args.update) for number in numbers]
+    return 0 if all(results) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
