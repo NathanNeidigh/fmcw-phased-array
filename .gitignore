@@ -1,4 +1,5 @@
 FMCW/*.lck
+.lock*
 
 # easyeda2kicad, installed here by add-part
 .tools/

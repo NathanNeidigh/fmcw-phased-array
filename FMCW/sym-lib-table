@@ -1,4 +1,5 @@
 (sym_lib_table
 	(version 7)
 	(lib (name "EasyEDA") (type "KiCad") (uri "${KIPRJMOD}/EasyEDA.kicad_sym") (options "") (descr "Parts added with add-part"))
+	(lib (name "RFPC-SMA27-F") (type "KiCad") (uri "${KIPRJMOD}/RFPC-SMA27-F.kicad_sym") (options "") (descr ""))
 )
