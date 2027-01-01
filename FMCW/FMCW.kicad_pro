@@ -665,7 +665,7 @@
         "uuid": "d08753a5-0c62-4b31-8630-5e79b40f0647"
       }
     ],
-    "used_designators": "#PWR1-44,#PWR61-63,#PWR73-83,A1,C1-16,C22-24,C32-38,J1-5,L1-8,R1-6,U1-12,U15-17,X1-2",
+    "used_designators": "#PWR1-44,#PWR61-63,#PWR73-87,A1,C1-16,C22-24,C32-38,J1-21,L1-8,R1-6,U1-12,U15-17,X1-2",
     "variants": []
   },
   "sheets": [
@@ -700,10 +700,6 @@
     [
       "2b6c850f-dc40-4a38-8caf-0be08cfdaf47",
       "RX4"
-    ],
-    [
-      "67d47dc9-b23a-4f25-92bc-7c9d46598a23",
-      "Clocks"
     ]
   ],
   "text_variables": {},

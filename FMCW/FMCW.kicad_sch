@@ -13,7 +13,7 @@
 	(lib_symbols)
 	(sheet
 		(at 50.8 50.8)
-		(size 20.32 7.62)
+		(size 16.51 7.62)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -50,7 +50,7 @@
 			)
 		)
 		(pin "IF" input
-			(at 71.12 54.61 0)
+			(at 67.31 53.34 0)
 			(uuid "1b101202-3485-4aca-bccd-f5198b98764b")
 			(effects
 				(font
@@ -60,23 +60,13 @@
 			)
 		)
 		(pin "LO" input
-			(at 50.8 55.88 180)
+			(at 67.31 55.88 0)
 			(uuid "fb9bc0e7-d549-40a6-95af-cd0fd8982ff8")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
-			)
-		)
-		(pin "RX_ANT" input
-			(at 50.8 53.34 180)
-			(uuid "6e772765-345b-4550-ad72-edcf75c71ccc")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(instances
@@ -89,7 +79,7 @@
 	)
 	(sheet
 		(at 50.8 76.2)
-		(size 20.32 7.62)
+		(size 16.51 7.62)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -126,7 +116,7 @@
 			)
 		)
 		(pin "IF" input
-			(at 71.12 80.01 0)
+			(at 67.31 78.74 0)
 			(uuid "687a79c0-2a1b-4d6b-b7d8-9c87dbd7d236")
 			(effects
 				(font
@@ -136,23 +126,13 @@
 			)
 		)
 		(pin "LO" input
-			(at 50.8 81.28 180)
+			(at 67.31 81.28 0)
 			(uuid "85c7b2f7-ffaf-406b-9869-905ff0a650e4")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
-			)
-		)
-		(pin "RX_ANT" input
-			(at 50.8 78.74 180)
-			(uuid "35982620-75a2-4450-a61a-1cb7480f2b3c")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(instances
@@ -165,7 +145,7 @@
 	)
 	(sheet
 		(at 50.8 63.5)
-		(size 20.32 7.62)
+		(size 16.51 7.62)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -202,7 +182,7 @@
 			)
 		)
 		(pin "IF" input
-			(at 71.12 67.31 0)
+			(at 67.31 66.04 0)
 			(uuid "87af3498-81b3-447b-97cc-1c7fad6c0aec")
 			(effects
 				(font
@@ -212,23 +192,13 @@
 			)
 		)
 		(pin "LO" input
-			(at 50.8 68.58 180)
+			(at 67.31 68.58 0)
 			(uuid "1dbdbd7d-fae5-4c77-98de-c1df763e436f")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
-			)
-		)
-		(pin "RX_ANT" input
-			(at 50.8 66.04 180)
-			(uuid "efab03fa-4184-4b83-b029-d5d2c3337290")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(instances
@@ -266,7 +236,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "untitled.kicad_sch"
+		(property "Sheetfile" "microcontroller.kicad_sch"
 			(at 106.68 131.3946 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -286,53 +256,7 @@
 		)
 	)
 	(sheet
-		(at 180.34 63.5)
-		(size 25.4 17.78)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0)
-		)
-		(uuid "67d47dc9-b23a-4f25-92bc-7c9d46598a23")
-		(property "Sheetname" "Clocks"
-			(at 180.34 62.7884 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "clocks.kicad_sch"
-			(at 180.34 81.8646 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "FMCW"
-				(path "/d08753a5-0c62-4b31-8630-5e79b40f0647"
-					(page "9")
-				)
-			)
-		)
-	)
-	(sheet
-		(at 50.8 110.49)
+		(at 50.8 101.6)
 		(size 35.56 25.4)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -348,7 +272,7 @@
 		)
 		(uuid "6990c747-7105-4a46-935c-bd944c4437d9")
 		(property "Sheetname" "TX"
-			(at 50.8 109.7784 0)
+			(at 50.8 100.8884 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -359,7 +283,7 @@
 			)
 		)
 		(property "Sheetfile" "tx.kicad_sch"
-			(at 50.8 136.4746 0)
+			(at 50.8 127.5846 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -367,6 +291,116 @@
 					(size 1.27 1.27)
 				)
 				(justify left top)
+			)
+		)
+		(pin "RF_SYNTH_DATA" output
+			(at 86.36 125.73 0)
+			(uuid "65133627-c94e-4e61-a202-d2a24e939cd4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "RF_AMP_EN" input
+			(at 86.36 107.95 0)
+			(uuid "6e9cdac5-bfca-4a0e-8ef7-e1d9eab23acf")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "RF_SYNTH_CLK" input
+			(at 86.36 120.65 0)
+			(uuid "4fdddc73-6c5f-4c18-a889-90c2a2256a0c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "RF_SYNTH_LE" input
+			(at 86.36 123.19 0)
+			(uuid "c2f9568c-8cca-4dee-9eec-a9e4df10fe3a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "RF_SYNTH_~{EN}" input
+			(at 86.36 118.11 0)
+			(uuid "3ce0070a-948c-4ceb-9295-b185bd3672e0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "RF_TX_DATA" input
+			(at 86.36 115.57 0)
+			(uuid "c59be9bb-8b9d-4547-9ddc-b8b7c50ef050")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "TX_PWR_DET" output
+			(at 86.36 105.41 0)
+			(uuid "3f3ab3c2-4336-4bd0-8255-3a908e1cb0ab")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "TX_RF" output
+			(at 86.36 113.03 0)
+			(uuid "0e657885-38c6-4f3c-9cd3-5a7bdd6ab056")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "TX_SW1" input
+			(at 63.5 101.6 90)
+			(uuid "8d2e2c36-3590-4a3c-8978-384ecc969345")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "TX_SW2" input
+			(at 66.04 101.6 90)
+			(uuid "6648fadb-d658-4ce0-a717-6bd95d731762")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "TX_SW3" input
+			(at 68.58 101.6 90)
+			(uuid "146e8380-e9ca-412d-8cab-e60bd3066efe")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 		(instances
@@ -425,7 +459,7 @@
 	)
 	(sheet
 		(at 50.8 38.1)
-		(size 20.32 7.62)
+		(size 16.51 7.62)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -462,7 +496,7 @@
 			)
 		)
 		(pin "IF" input
-			(at 71.12 41.91 0)
+			(at 67.31 40.64 0)
 			(uuid "a109c63d-3078-4676-b3cc-0ffe98a14885")
 			(effects
 				(font
@@ -472,23 +506,13 @@
 			)
 		)
 		(pin "LO" input
-			(at 50.8 43.18 180)
+			(at 67.31 43.18 0)
 			(uuid "05c52b80-50d8-42c0-bba8-1856933b9842")
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
-			)
-		)
-		(pin "RX_ANT" input
-			(at 50.8 40.64 180)
-			(uuid "d590db7a-d3be-450e-b0fc-2402b2c95b54")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(instances

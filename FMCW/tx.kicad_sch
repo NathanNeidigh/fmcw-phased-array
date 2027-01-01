@@ -13375,7 +13375,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "85039579-3f38-497c-b001-14c94538d175")
 		(property "Reference" "J4"
@@ -15039,7 +15039,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "bcebd1af-e726-4b07-b3eb-585936733697")
 		(property "Reference" "J3"
@@ -15840,7 +15840,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "c9e449a2-65f7-48a4-b9c8-ecc0a69b4694")
 		(property "Reference" "J5"
@@ -16498,7 +16498,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(fields_autoplaced yes)
 		(uuid "d6eb9753-cde3-4ab1-a875-a1610cd19e8f")
 		(property "Reference" "J2"
